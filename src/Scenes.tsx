@@ -1,11 +1,7 @@
+import { Project } from "./Projects";
 import React, { Suspense, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import {
-  OrbitControls,
-  useTexture,
-  Sparkles,
-  RoundedBox,
-} from "@react-three/drei";
+import { OrbitControls, useTexture, Sparkles } from "@react-three/drei";
 import { useInView, useReducedMotion } from "framer-motion";
 import * as T from "three";
 
@@ -168,8 +164,9 @@ export function Scene({ id }: { id?: string }) {
   const box = useRef<HTMLDivElement>(null);
   const visible = useInView(box, { margin: "100px" });
   const reduced = useReducedMotion();
+  const wide = !!id && id !== "PB";
   const fallback = id ? (
-    <img src={"/art/" + id + ".webp"} alt="" />
+    <img src={wide ? "/previews/" + id + ".png" : "/art/PB.webp"} alt="" />
   ) : (
     <div className="static-globe">
       {icons.slice(0, 9).map((n) => (
@@ -178,17 +175,29 @@ export function Scene({ id }: { id?: string }) {
     </div>
   );
   return (
-    <div ref={box} className={id ? "art-scene" : "scene-wrap"}>
+    <div
+      ref={box}
+      className={
+        wide ? "wide-scene scene-" + id : id ? "art-scene" : "scene-wrap"
+      }
+    >
       {!supported || reduced
         ? fallback
         : visible && (
             <Canvas
-              dpr={[1, 1.6]}
-              camera={{ position: [0, 0, 6], fov: 42 }}
+              orthographic={wide}
+              dpr={[1, wide ? 2 : 1.6]}
+              camera={
+                wide
+                  ? { position: [0, 0, 20], zoom: 48 }
+                  : { position: [0, 0, 6], fov: 42 }
+              }
               gl={{ alpha: true, antialias: true }}
             >
               <Suspense fallback={null}>
-                {id ? (
+                {wide ? (
+                  <Project id={id} />
+                ) : id ? (
                   <Artwork id={id} />
                 ) : (
                   <>
@@ -216,47 +225,6 @@ float r=length(vec2(max(abs(q.x)-52.,0.),q.y));
 c=mix(vec3(.063,.22,.24)+.09*noise(p),c,smoothstep(32.,39.,r));
 float a=atan(q.y,q.x);
 c+=vec3(.16,.9,.8)*exp(-abs(length(q)-93.)*.7)*pow(max(0.,cos(a-time)),8.);
-`,
-  SF: `
-for(int i=0;i<5;i++){
-float f=float(i);
-vec2 center=vec2(62.+38.*f,186.-30.*f);
-vec2 d=p-center;
-float pulse=exp(-pow(abs(mod(time,6.)-f-.6)*2.,2.));
-c+=vec3(.22,.47,1.)*pulse*exp(-dot(d,d)/750.);
-}
-vec2 d=p-vec2(242.,46.);
-c+=vec3(.6,.7,1.)*smoothstep(4.,5.,mod(time,6.))*(1.-smoothstep(5.,6.,mod(time,6.)))*exp(-abs(d.x)*.075-abs(d.y)*.024);
-`,
-  GCC: `
-for(int i=0;i<4;i++){
-float y=80.+float(i)*48.;
-float u=fract(time*.52+float(i)*.23);
-vec2 point=mix(vec2(94.,163.),vec2(175.,y),vec2(u,smoothstep(.25,.7,u)));
-float dy=p.y-mix(163.,y,smoothstep(114.,151.,p.x));
-if(p.x>94.&&p.x<176.)c+=vec3(.24,.8,1.)*(.36*exp(-abs(dy))+exp(-length(point-p)*.32));
-c+=vec3(.5,.8,1.)*exp(-length(p-vec2(175.,y))*.073)*smoothstep(.62,1.,u);
-if(abs(p.y-143.-float(i)*8.)<1.&&p.x>219.&&p.x<234.+11.*sin(time*2.+y))c+=vec3(.2,.64,.85);
-}
-`,
-  AI: `
-for(int i=0;i<4;i++){
-vec2 center=i==0?vec2(188.,174.):i==1?vec2(72.,152.):i==2?vec2(66.,237.):vec2(51.,80.);
-float side=i==2?-1.:1.;
-float k=i==3?.68:1.;
-vec2 q=p-center;
-vec2 dir=vec2(.9,.426*side);
-mat2 turn=mat2(dir.x,-dir.y,dir.y,dir.x);
-vec2 shift=dir*(i==1?-1.:1.)*k*(21.*sin(time*.9+float(i)));
-vec2 a=abs(turn*q)/k;
-vec2 b=abs(turn*(q-shift))/k;
-if(max(a.x/34.,a.y/14.)<1.)c=vec3(.025,.032,.035);
-if(max(b.x/34.,b.y/14.)<1.)c=sampleArt(p-shift);
-float border=abs(max(b.x-35.,b.y-15.));
-c+=vec3(.1,.95,.76)*.85*exp(-border*1.6);
-if(b.x<34.&&b.y<14.)c+=vec3(.1,.6,.7)*exp(-abs((turn*(q-shift)).x-30.*sin(time*2.)));
-}
-c+=mix(vec3(1.,.16,.1),vec3(.1,1.,.4),step(0.,sin(time)))*exp(-length(p-vec2(25.,51.))*.22);
 `,
 };
 function Artwork({ id }: { id: string }) {
@@ -297,7 +265,6 @@ gl_FragColor=vec4(c,1.);
         />
       </mesh>
       {id === "PB" && <Capsule />}
-      {id === "SF" && <Roadmap />}
     </group>
   );
 }
@@ -348,41 +315,6 @@ function Capsule() {
         </group>
       ))}
       <Sparkles count={70} size={4} scale={[1.12, 0.65, 0.7]} color="#acffff" />
-    </group>
-  );
-}
-function Roadmap() {
-  const g = useRef<T.Group>(null!);
-  useFrame(({ clock }) => {
-    const t = clock.elapsedTime % 6;
-    g.current.children.forEach((m, i) => {
-      const lift = Math.exp(-(((t - i - 0.6) * 2) ** 2));
-      m.position.z = 0.02 + lift * 0.24;
-      m.rotation.x = i === 4 ? lift * 1.45 : -0.65;
-      m.scale.setScalar(0.75 + lift * 0.25);
-    });
-  });
-  return (
-    <group ref={g}>
-      {Array.from({ length: 5 }, (_, i) => (
-        <group
-          key={i}
-          position={[
-            (62 + i * 38 - 126) * 0.02,
-            (142 - 186 + i * 30) * 0.02,
-            0,
-          ]}
-          rotation={[0, 0, -0.25]}
-        >
-          <RoundedBox args={[1.28, 0.68, 0.055]} radius={0.025}>
-            <meshStandardMaterial color="#8c98ff" transparent opacity={0.19} />
-          </RoundedBox>
-          <mesh position={[0, -0.33, 0.03]}>
-            <boxGeometry args={[1.22, 0.025, 0.025]} />
-            <meshBasicMaterial color="#97dcff" />
-          </mesh>
-        </group>
-      ))}
     </group>
   );
 }

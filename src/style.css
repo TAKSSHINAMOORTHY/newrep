@@ -2527,3 +2527,165 @@ button {
     transform: none !important;
   }
 }
+.wide-scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 60%, var(--a), var(--b) 78%);
+  --a: #233979;
+  --b: #080e26;
+}
+.wide-scene img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.scene-EV {
+  --a: #612954;
+  --b: #1d1025;
+}
+.scene-SF {
+  --a: #382976;
+  --b: #0b1030;
+}
+.scene-AI {
+  --a: #0e2135;
+  --b: #091228;
+}
+.scene-GCC {
+  --a: #183755;
+  --b: #081123;
+}
+.project-art:has(.wide-scene) .art-index,
+.project-art:has(.wide-scene) .art-year {
+  color: white;
+  text-shadow: 0 1px 4px #000;
+}
+.wave,
+.workspace {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.wave {
+  max-width: 510px;
+  margin-top: 22px;
+}
+.wave path {
+  transform-origin: center;
+  animation: ripple 4.8s ease-in-out infinite;
+}
+@keyframes ripple {
+  0%,
+  100% {
+    transform: scaleY(0.48) translateY(-12px);
+  }
+  50% {
+    transform: scaleY(1.05) translateY(12px);
+  }
+}
+.journey-layout {
+  display: grid;
+  grid-template-columns: 1.38fr 1fr;
+  gap: 5%;
+  align-items: center;
+}
+.workspace {
+  max-width: 540px;
+  justify-self: center;
+  background: radial-gradient(ellipse, #7776fa20, transparent 69%);
+}
+.editor,
+.phone {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: drift 6s ease-in-out infinite;
+}
+.phone {
+  animation-direction: reverse;
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(-7px) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(7px) rotate(2deg);
+  }
+}
+.type-line {
+  transform-box: fill-box;
+  animation: write-line 6s infinite both;
+}
+@keyframes write-line {
+  0%,
+  100% {
+    transform: scaleX(0.1);
+  }
+  8%,
+  85% {
+    transform: scaleX(1);
+  }
+}
+.cursor {
+  transform: translate(386px, 327px);
+  animation: click-cart 6s infinite;
+}
+@keyframes click-cart {
+  0%,
+  25%,
+  100% {
+    transform: translate(222px, 216px);
+  }
+  52%,
+  61% {
+    transform: translate(364px, 309px);
+  }
+  56% {
+    transform: translate(364px, 309px) scale(0.75);
+  }
+  76%,
+  89% {
+    transform: translate(400px, 336px);
+  }
+}
+.success {
+  animation: confirm-order 6s infinite;
+}
+@keyframes confirm-order {
+  0%,
+  56%,
+  97%,
+  100% {
+    opacity: 0;
+  }
+  60%,
+  90% {
+    opacity: 1;
+  }
+}
+.workspace:not(.playing) *,
+.wave:not(.playing) * {
+  animation-play-state: paused;
+}
+@media (max-width: 920px) {
+  .journey-layout {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .workspace {
+    max-width: 380px;
+  }
+  .wave {
+    margin: 0 auto;
+  }
+  .about-layout {
+    row-gap: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workspace *,
+  .wave * {
+    animation: none !important;
+  }
+}

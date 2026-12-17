@@ -1,3 +1,4 @@
+import { Wave, Workspace } from "./Journey";
 import React, { Suspense, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { motion, AnimatePresence } from "framer-motion";
@@ -491,6 +492,7 @@ function App() {
                   </>
                 }
               />
+              <Wave />
             </div>
             <div className="about-content">
               <p className="lead">
@@ -549,34 +551,37 @@ function App() {
             }
             text="Learning by building, collaborating and shipping real-world work."
           />
-          <div className="timeline">
-            {experience.map((job, i) => (
-              <motion.article
-                className="timeline-item"
-                key={job.company}
-                initial={{ opacity: 0, x: -18 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ delay: i * 0.12 }}
-              >
-                <div className="timeline-marker">
-                  <BriefcaseBusiness size={16} />
-                </div>
-                <div className="timeline-card">
-                  <div className="timeline-top">
-                    <div>
-                      <span className="eyebrow">{job.period}</span>
-                      <h3>{job.role}</h3>
-                      <p className="company">
-                        {job.company} <span>· Remote</span>
-                      </p>
-                    </div>
-                    <span className="timeline-count">0{i + 1}</span>
+          <div className="journey-layout">
+            <div className="timeline">
+              {experience.map((job, i) => (
+                <motion.article
+                  className="timeline-item"
+                  key={job.company}
+                  initial={{ opacity: 0, x: -18 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ delay: i * 0.12 }}
+                >
+                  <div className="timeline-marker">
+                    <BriefcaseBusiness size={16} />
                   </div>
-                  <p>{job.detail}</p>
-                </div>
-              </motion.article>
-            ))}
+                  <div className="timeline-card">
+                    <div className="timeline-top">
+                      <div>
+                        <span className="eyebrow">{job.period}</span>
+                        <h3>{job.role}</h3>
+                        <p className="company">
+                          {job.company} <span>· Remote</span>
+                        </p>
+                      </div>
+                      <span className="timeline-count">0{i + 1}</span>
+                    </div>
+                    <p>{job.detail}</p>
+                  </div>
+                </motion.article>
+              ))}
+            </div>
+            <Workspace />
           </div>
         </section>
 
@@ -603,13 +608,7 @@ function App() {
                 <TiltCard className={`project-card accent-${p.accent}`}>
                   <div className="project-art">
                     <div className="art-grid" />
-                    {i < 4 ? (
-                      <Visual id={p.mark} />
-                    ) : (
-                      <div className="project-orb">
-                        <span>{p.mark}</span>
-                      </div>
-                    )}
+                    <Visual id={p.mark} />
                     <span className="art-index">PROJECT / 0{i + 1}</span>
                     <span className="art-year">{p.year}</span>
                     <a
@@ -862,15 +861,9 @@ function App() {
               <span className="eyebrow">
                 PROJECT OVERVIEW / {activeProject.year}
               </span>
-              {projects.indexOf(activeProject) < 4 ? (
-                <div className="modal-scene">
-                  <Visual id={activeProject.mark} />
-                </div>
-              ) : (
-                <div className={`modal-mark accent-${activeProject.accent}`}>
-                  {activeProject.mark}
-                </div>
-              )}
+              <div className="modal-scene">
+                <Visual id={activeProject.mark} />
+              </div>
               <h2>{activeProject.name}</h2>
               <p>{activeProject.description}</p>
               <div className="tag-row">

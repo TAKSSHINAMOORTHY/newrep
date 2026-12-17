@@ -1,6 +1,6 @@
 # Taksshinamoorthy V T — Portfolio
 
-React and Vite portfolio with a draggable Three.js skills globe, four animated project illustrations, six project dialogs and three persistent themes. The WebGL scenes use React Three Fiber, TypeScript and GLSL. Reduced motion and browsers without WebGL 2 use static artwork.
+React and Vite portfolio with a draggable Three.js skills globe, six animated 3D project illustrations, six project dialogs and three persistent themes. The WebGL scenes use React Three Fiber, TypeScript and GLSL. Reduced motion and browsers without WebGL 2 use static artwork.
 
 ## Development
 
@@ -16,5 +16,5 @@ Vercel can build the repository with the Vite preset and serve `dist/`.
 
 - Edit project links and professional information in `src/main.jsx`. PillBridge, GCC Hiring and EvolvEd link to the GitHub profile until repository URLs are available.
 - The contact form opens a draft in the visitor’s email app.
-- The résumé and original project artwork are in `public/`. The animation coordinates in `src/Scenes.tsx` match the supplied 268-pixel images.
+- The résumé and original project artwork are in `public/`. PillBridge uses the original artwork. The other five scenes use procedural geometry in `src/Projects.tsx` with static renders in `public/previews`.
 - Technology marks come from [Devicon](https://github.com/devicons/devicon). See `public/icons/LICENSE.txt`.

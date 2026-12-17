@@ -29,6 +29,17 @@ for (const width of [1440, 390, 320, 820]) {
         .locator("header")
         .evaluate((e) => e.scrollWidth <= e.clientWidth),
     ).toBeTruthy();
+    for (const section of ["about", "experience"]) {
+      const illustration = page.locator(
+        "#" + section + " ." + (section === "about" ? "wave" : "workspace"),
+      );
+      await illustration.evaluate((e) =>
+        e.scrollIntoView({ block: "center", behavior: "instant" }),
+      );
+      await expect(illustration).toHaveClass(/playing/);
+      await page.waitForTimeout(500);
+      await page.screenshot({ path: test.info().outputPath(section + ".png") });
+    }
     if (width < 940) await page.getByLabel("Toggle navigation").click();
     await page.getByRole("button", { name: "Projects", exact: true }).click();
     await expect(page.locator("#projects h2")).toBeInViewport();
@@ -39,14 +50,16 @@ for (const width of [1440, 390, 320, 820]) {
         e.scrollIntoView({ block: "center", behavior: "instant" }),
       );
       await page.waitForTimeout(550);
-      if (i < 4)
-        await expect(
-          card.locator(width === 320 ? "img" : "canvas"),
-        ).toBeVisible();
+      await expect(
+        card.locator(width === 320 ? "img" : "canvas"),
+      ).toBeVisible();
       if (i === 3)
         await page.screenshot({ path: test.info().outputPath("traffic.png") });
       await card.getByText("Explore project").click();
       await expect(page.getByRole("dialog")).toBeVisible();
+      await expect(
+        page.getByRole("dialog").locator(width === 320 ? "img" : "canvas"),
+      ).toBeVisible();
       await page.keyboard.press("Escape");
       await expect(page.getByRole("dialog")).toHaveCount(0);
     }
