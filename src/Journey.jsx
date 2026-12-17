@@ -94,10 +94,9 @@ function InteractiveArt({ name, scenes, height }) {
         name === "wave" ? "Profile animations" : "Experience animations"
       }
     >
-      <strong className="scene-title">{title}</strong>
       <button
         className="art-input"
-        aria-label={hint}
+        aria-label={title + ". " + hint}
         onPointerMove={locate}
         onPointerDown={locate}
         onPointerLeave={() => (pointer.current.active = false)}

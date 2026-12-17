@@ -1,19 +1,19 @@
 :root {
   font-family: "Manrope", sans-serif;
-  color: #f3f2fa;
-  background: #08090d;
+  color: #fff;
+  background: #000;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  --bg: #08090d;
-  --surface: #101117;
-  --surface2: #151720;
-  --text: #f3f2fa;
-  --muted: #9999aa;
+  --bg: #000;
+  --surface: #101010;
+  --surface2: #191919;
+  --text: #fff;
+  --muted: #bdbdbd;
   --line: rgba(255, 255, 255, 0.105);
-  --accent: #a99cff;
-  --accent2: #59d9f3;
-  --header: rgba(8, 9, 13, 0.78);
+  --accent: #fff;
+  --accent2: #cfcfcf;
+  --header: #000e;
 }
 * {
   box-sizing: border-box;
@@ -62,15 +62,16 @@ button {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
 }
 .theme-monochrome {
-  --bg: #f5f5f2;
-  --surface: #fff;
-  --surface2: #ecece8;
-  --text: #171820;
-  --muted: #686a73;
-  --line: rgba(20, 22, 30, 0.13);
-  --accent: #6758d9;
-  --accent2: #008eaa;
-  --header: rgba(245, 245, 242, 0.83);
+  color-scheme: light;
+  --bg: #fff;
+  --surface: #fafafa;
+  --surface2: #eee;
+  --text: #080808;
+  --muted: #505050;
+  --line: #0002;
+  --accent: #111;
+  --accent2: #555;
+  --header: #fffffff2;
 }
 .theme-aurora {
   --bg: #100b1c;
@@ -628,9 +629,7 @@ button {
 .accent-blue .project-art {
   background: linear-gradient(135deg, #17223a, #171421);
 }
-.theme-monochrome .project-art {
-  filter: saturate(0.75);
-}
+
 .art-grid {
   position: absolute;
   inset: 0;
@@ -1450,12 +1449,12 @@ button {
 .app::before {
   top: -22vw;
   left: -15vw;
-  background: radial-gradient(circle, #4d8dff 0%, #8c59ff 35%, transparent 70%);
+  background: radial-gradient(circle, var(--muted), transparent 70%);
 }
 .app::after {
   right: -18vw;
   bottom: -24vw;
-  background: radial-gradient(circle, #ff805d 0%, #d84f9c 35%, transparent 70%);
+  background: radial-gradient(circle, var(--muted), transparent 70%);
   animation-delay: -8s;
 }
 @keyframes ambient-drift {
@@ -1497,10 +1496,10 @@ button {
   transform: scale(1.08);
 }
 .dark-swatch {
-  background: linear-gradient(135deg, #090b13 50%, #a98dff 51%);
+  background: #000;
 }
 .light-swatch {
-  background: linear-gradient(135deg, #fff 50%, #d7a77d 51%);
+  background: #fff;
 }
 .color-swatch {
   background: conic-gradient(
@@ -1512,114 +1511,41 @@ button {
     #ff5d7d
   );
 }
-.theme-monochrome {
-  --bg: #f7f5f0;
-  --surface: #fffefa;
-  --surface2: #f0ece4;
-  --text: #20242a;
-  --muted: #656a70;
-  --line: rgba(35, 39, 44, 0.14);
-  --accent: #b05d3d;
-  --accent2: #386d78;
-  --header: rgba(250, 248, 243, 0.86);
+/* Keep rendered WebGL scenes, image fallbacks and canvas graphics in the
+   same palette without filtering the fixed navigation or dialog container. */
+.app:not(.theme-aurora)
+  :is(.hero-visual, .project-art, .modal-scene, .art-input canvas) {
+  filter: grayscale(1) contrast(1.08);
 }
-.theme-monochrome::before {
-  opacity: 0.22;
-  background: radial-gradient(circle, #f2c8a8 0%, #d9e8e1 36%, transparent 70%);
+.app.theme-monochrome .art-input canvas {
+  filter: grayscale(1) invert(1) contrast(1.08);
+  border: 1px solid #333;
 }
-.theme-monochrome::after {
-  opacity: 0.17;
-  background: radial-gradient(circle, #e5c8df 0%, #f3dfb9 40%, transparent 72%);
+.app:not(.theme-aurora) :is(.pulse-dot, .form-dot) {
+  background: var(--text);
+  box-shadow: 0 0 12px var(--muted);
 }
-.theme-monochrome .hero {
-  background:
-    radial-gradient(
-      ellipse at 78% 45%,
-      rgba(222, 205, 183, 0.34),
-      transparent 43%
-    ),
-    linear-gradient(120deg, rgba(255, 255, 255, 0.28), transparent 55%);
+.app:not(.theme-aurora) .form-note {
+  color: var(--text);
 }
-.theme-monochrome .hero-grid {
-  background-image:
-    linear-gradient(rgba(76, 73, 65, 0.09) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(76, 73, 65, 0.09) 1px, transparent 1px);
-  opacity: 0.45;
-  mask-image: linear-gradient(90deg, transparent, black 40%, transparent);
+.app:not(.theme-aurora) .primary-button:hover {
+  box-shadow: 0 8px 22px #0002;
+}
+.app:not(.theme-aurora) .color-swatch {
+  filter: grayscale(1);
 }
 .theme-monochrome .header {
-  box-shadow: 0 8px 32px rgba(73, 57, 38, 0.045);
+  box-shadow: 0 8px 32px #00000008;
 }
-.theme-monochrome .brand-mark {
-  color: #a45a3e;
-}
-.theme-monochrome .primary-button {
-  background: #202a2b;
-  color: #fffefa;
-  box-shadow: 0 8px 22px rgba(32, 42, 43, 0.13);
-}
-.theme-monochrome .primary-button:hover {
-  box-shadow: 0 14px 32px rgba(176, 93, 61, 0.2);
-}
-.theme-monochrome .project-card,
-.theme-monochrome .timeline-card,
-.theme-monochrome .skill-card,
-.theme-monochrome .education-card,
-.theme-monochrome .contact-form {
-  box-shadow: 0 18px 55px rgba(66, 53, 37, 0.075);
-  border-color: rgba(89, 72, 53, 0.16);
-}
-.theme-monochrome .project-art {
-  filter: none;
-  background: radial-gradient(
-    circle at 50% 45%,
-    #f5dfcb 0%,
-    #e8e2d8 48%,
-    #d5ded9 100%
-  );
-}
-.theme-monochrome .project-art::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    125deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.52) 45%,
-    transparent 70%
-  );
-  transform: translateX(-120%);
-  animation: art-sheen 8s ease-in-out infinite;
-}
-.theme-monochrome .art-grid {
-  background-image:
-    linear-gradient(#525b5b12 1px, transparent 1px),
-    linear-gradient(90deg, #525b5b12 1px, transparent 1px);
-}
-.theme-monochrome .project-orb {
-  background: linear-gradient(145deg, #fffefa, #d8c9b9);
-  color: #4a514e;
-  box-shadow:
-    inset 8px 8px 20px #ffffffc9,
-    inset -8px -8px 22px #a6a39a55,
-    0 22px 38px #83786a33;
-  border: 1px solid #fff9;
-}
-.theme-monochrome .project-orb::before {
-  border-color: #b66e4e88;
-}
-.theme-monochrome .skill-card {
-  background: linear-gradient(145deg, #fffefa, #f4f0e8);
-}
-.theme-monochrome .contact-bg-orb {
-  opacity: 0.7;
-  background: radial-gradient(circle, #d5e5df, transparent 68%);
-}
-.theme-monochrome .globe-skill {
-  background: rgba(255, 254, 250, 0.9);
-  color: #30383b;
-  border-color: color-mix(in srgb, var(--skill-color) 60%, #fff);
-  box-shadow: 0 5px 16px rgba(51, 58, 53, 0.13);
+.theme-monochrome
+  :is(
+    .project-card,
+    .timeline-card,
+    .skill-card,
+    .education-card,
+    .contact-form
+  ) {
+  box-shadow: 0 12px 36px #0000000d;
 }
 .theme-aurora {
   --bg: #110d20;
@@ -2202,7 +2128,6 @@ button {
 }
 :root {
   font-family: "Manrope Variable", sans-serif;
-  --muted: #b1b2c2;
 }
 .app {
   overflow: clip;
@@ -2735,12 +2660,6 @@ button {
 }
 .wave {
   margin-top: 22px;
-}
-.scene-title {
-  display: block;
-  margin-bottom: 12px;
-  font-size: clamp(1rem, 1.25vw, 1.25rem);
-  letter-spacing: -0.04em;
 }
 .art-input {
   background: none;

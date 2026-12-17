@@ -81,18 +81,19 @@ for (const [selector, count] of [
       );
       await expect(art).toHaveClass(/playing/);
       await expect(art.locator("button:not(.art-input)")).toHaveCount(0);
-      const label = art.locator("strong");
-      const seen = new Set([await label.innerText()]);
+      await expect(art).toHaveText("");
+      const label = art.locator(".art-input");
+      const seen = new Set([await label.getAttribute("aria-label")]);
       for (let i = 1; i < count; i++) {
-        const current = await label.innerText();
+        const current = await label.getAttribute("aria-label");
         if (i === 2) {
           await page.waitForTimeout(2500);
           await art.locator(".art-input").press("Enter");
         }
-        await expect(label).not.toHaveText(current, {
+        await expect(label).not.toHaveAttribute("aria-label", current, {
           timeout: i === 2 ? 4000 : 6500,
         });
-        seen.add(await label.innerText());
+        seen.add(await label.getAttribute("aria-label"));
       }
       expect(seen.size).toBe(count);
     },
