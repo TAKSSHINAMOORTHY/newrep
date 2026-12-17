@@ -2736,44 +2736,16 @@ button {
 .wave {
   margin-top: 22px;
 }
-.art-controls,
-.art-input span {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.art-controls {
-  margin-bottom: 10px;
-}
-.art-controls strong {
-  margin-right: auto;
+.scene-title {
+  display: block;
+  margin-bottom: 12px;
   font-size: clamp(1rem, 1.25vw, 1.25rem);
   letter-spacing: -0.04em;
 }
-.art-controls button,
 .art-input {
   background: none;
   border: none;
   padding: 0;
-  cursor: pointer;
-}
-.art-controls button {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid var(--line);
-  background: var(--surface);
-}
-.art-controls button:is(:hover, :focus-visible) {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-.art-controls svg {
-  width: 18px;
-}
-.art-input {
   display: block;
   width: 100%;
   border-radius: 18px;
@@ -2788,12 +2760,6 @@ button {
   border-radius: 18px;
   animation: enter-scene 0.5s ease-out;
   touch-action: pan-y;
-}
-.art-input span {
-  justify-content: center;
-  color: var(--muted);
-  font-size: 0.9rem;
-  margin-top: 10px;
 }
 @keyframes enter-scene {
   from {
@@ -2810,12 +2776,8 @@ button {
     margin-inline: auto;
   }
 }
-@media (max-width: 380px) {
-  .art-controls {
-    gap: 4px;
-  }
-  .art-controls button {
-    width: 34px;
-    height: 34px;
+@media (prefers-reduced-motion: reduce) {
+  .art-input canvas {
+    animation: none;
   }
 }

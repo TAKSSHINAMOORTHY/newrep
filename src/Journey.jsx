@@ -1,12 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "framer-motion";
-import {
-  ChevronLeft,
-  ChevronRight,
-  Pause,
-  Play,
-  MousePointer2,
-} from "lucide-react";
 import { drawScene } from "./journeyArt";
 
 const profile = [
@@ -26,8 +19,7 @@ function InteractiveArt({ name, scenes, height }) {
     canvas = useRef(null);
   const visible = useInView(box, { amount: 0.15 });
   const reduced = useReducedMotion();
-  const [paused, setPaused] = useState(null);
-  const playing = visible && !(paused ?? reduced);
+  const playing = visible && !reduced;
   const [index, setIndex] = useState(0);
   const [action, setAction] = useState(0);
   const pointer = useRef({ x: 300, y: height / 2, active: false });
@@ -35,13 +27,8 @@ function InteractiveArt({ name, scenes, height }) {
     pulse = useRef(-10);
   const remaining = useRef([]);
   const [title, hint] = scenes[index];
-  function select(next) {
-    setIndex((next + scenes.length) % scenes.length);
-    pulse.current = -10;
-    setAction(0);
-  }
   useEffect(() => {
-    if (!playing) return;
+    if (!visible) return;
     const timer = setTimeout(() => {
       // Visit every scene before starting another shuffled set.
       let pool = remaining.current.filter((i) => i !== index);
@@ -49,10 +36,12 @@ function InteractiveArt({ name, scenes, height }) {
         pool = scenes.map((_, i) => i).filter((i) => i !== index);
       const [next] = pool.splice(Math.floor(Math.random() * pool.length), 1);
       remaining.current = pool;
-      select(next);
-    }, 9500);
+      pulse.current = -10;
+      setAction(0);
+      setIndex(next);
+    }, 5000);
     return () => clearTimeout(timer);
-  }, [playing, index, action, scenes]);
+  }, [visible, index, scenes]);
   useEffect(() => {
     if (!visible) return;
     const el = canvas.current,
@@ -105,21 +94,7 @@ function InteractiveArt({ name, scenes, height }) {
         name === "wave" ? "Profile animations" : "Experience animations"
       }
     >
-      <div className="art-controls">
-        <strong>{title}</strong>
-        <button aria-label="Previous scene" onClick={() => select(index - 1)}>
-          <ChevronLeft />
-        </button>
-        <button
-          aria-label={playing ? "Pause animations" : "Play animations"}
-          onClick={() => setPaused(playing)}
-        >
-          {playing ? <Pause /> : <Play />}
-        </button>
-        <button aria-label="Next scene" onClick={() => select(index + 1)}>
-          <ChevronRight />
-        </button>
-      </div>
+      <strong className="scene-title">{title}</strong>
       <button
         className="art-input"
         aria-label={hint}
@@ -138,10 +113,6 @@ function InteractiveArt({ name, scenes, height }) {
           ref={canvas}
           style={{ aspectRatio: "600 / " + height }}
         />
-        <span>
-          <MousePointer2 size={15} />
-          {hint}
-        </span>
       </button>
     </div>
   );
