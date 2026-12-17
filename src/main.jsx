@@ -420,7 +420,7 @@ function App() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.38 }}
             >
-              Full Stack Developer
+              Full Stack &amp; AI Developer
             </motion.p>
             <motion.p
               className="hero-description"

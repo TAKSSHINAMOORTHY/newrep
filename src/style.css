@@ -2561,112 +2561,11 @@ button {
   color: white;
   text-shadow: 0 1px 4px #000;
 }
-.wave,
-.workspace {
-  display: block;
-  width: 100%;
-  overflow: visible;
-}
-.wave {
-  max-width: 510px;
-  margin-top: 22px;
-}
-.wave path {
-  transform-origin: center;
-  animation: ripple 4.8s ease-in-out infinite;
-}
-@keyframes ripple {
-  0%,
-  100% {
-    transform: scaleY(0.48) translateY(-12px);
-  }
-  50% {
-    transform: scaleY(1.05) translateY(12px);
-  }
-}
 .journey-layout {
   display: grid;
   grid-template-columns: 1.38fr 1fr;
   gap: 5%;
   align-items: center;
-}
-.workspace {
-  max-width: 540px;
-  justify-self: center;
-  background: radial-gradient(ellipse, #7776fa20, transparent 69%);
-}
-.editor,
-.phone {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: drift 6s ease-in-out infinite;
-}
-.phone {
-  animation-direction: reverse;
-}
-@keyframes drift {
-  0%,
-  100% {
-    transform: translateY(-7px) rotate(-4deg);
-  }
-  50% {
-    transform: translateY(7px) rotate(2deg);
-  }
-}
-.type-line {
-  transform-box: fill-box;
-  animation: write-line 6s infinite both;
-}
-@keyframes write-line {
-  0%,
-  100% {
-    transform: scaleX(0.1);
-  }
-  8%,
-  85% {
-    transform: scaleX(1);
-  }
-}
-.cursor {
-  transform: translate(386px, 327px);
-  animation: click-cart 6s infinite;
-}
-@keyframes click-cart {
-  0%,
-  25%,
-  100% {
-    transform: translate(222px, 216px);
-  }
-  52%,
-  61% {
-    transform: translate(364px, 309px);
-  }
-  56% {
-    transform: translate(364px, 309px) scale(0.75);
-  }
-  76%,
-  89% {
-    transform: translate(400px, 336px);
-  }
-}
-.success {
-  animation: confirm-order 6s infinite;
-}
-@keyframes confirm-order {
-  0%,
-  56%,
-  97%,
-  100% {
-    opacity: 0;
-  }
-  60%,
-  90% {
-    opacity: 1;
-  }
-}
-.workspace:not(.playing) *,
-.wave:not(.playing) * {
-  animation-play-state: paused;
 }
 @media (max-width: 920px) {
   .journey-layout {
@@ -2681,12 +2580,6 @@ button {
   }
   .about-layout {
     row-gap: 12px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .workspace *,
-  .wave * {
-    animation: none !important;
   }
 }
 .section-title p,
@@ -2819,7 +2712,7 @@ button {
   line-height: 1.15;
 }
 .hero-role {
-  font-size: 7.4cqw;
+  font-size: 6.65cqw;
   font-weight: 700;
   letter-spacing: -0.05em;
   margin: 8px 0 0;
@@ -2831,6 +2724,98 @@ button {
     font-size: 10cqw;
   }
   .hero-role {
-    font-size: 7.8cqw;
+    font-size: 6.65cqw;
+  }
+}
+.interactive-art {
+  width: 100%;
+  min-width: 0;
+  max-width: 580px;
+  justify-self: center;
+}
+.wave {
+  margin-top: 22px;
+}
+.art-controls,
+.art-input span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.art-controls {
+  margin-bottom: 10px;
+}
+.art-controls strong {
+  margin-right: auto;
+  font-size: clamp(1rem, 1.25vw, 1.25rem);
+  letter-spacing: -0.04em;
+}
+.art-controls button,
+.art-input {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+.art-controls button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.art-controls button:is(:hover, :focus-visible) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.art-controls svg {
+  width: 18px;
+}
+.art-input {
+  display: block;
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.art-input canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+  background: radial-gradient(ellipse at 45% 45%, #212752, #0a1026 80%);
+  border-radius: 18px;
+  animation: enter-scene 0.5s ease-out;
+  touch-action: pan-y;
+}
+.art-input span {
+  justify-content: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 10px;
+}
+@keyframes enter-scene {
+  from {
+    opacity: 0.4;
+    transform: scale(0.97);
+  }
+}
+@media (max-width: 920px) {
+  .workspace {
+    max-width: 480px;
+    margin-top: 10px;
+  }
+  .interactive-art {
+    margin-inline: auto;
+  }
+}
+@media (max-width: 380px) {
+  .art-controls {
+    gap: 4px;
+  }
+  .art-controls button {
+    width: 34px;
+    height: 34px;
   }
 }

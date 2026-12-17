@@ -66,3 +66,42 @@ for (const width of [1440, 390, 320, 820]) {
     expect(errors).toEqual([]);
   });
 }
+
+test("Profile and Experience controls and automatic scene changes", async ({
+  page,
+}) => {
+  test.setTimeout(65000);
+  await page.goto("/");
+  await expect(page.locator(".hero-role")).toContainText("AI Developer");
+  for (const [selector, count] of [
+    [".wave", 3],
+    [".workspace", 4],
+  ]) {
+    const art = page.locator(selector);
+    await art.evaluate((e) =>
+      e.scrollIntoView({ behavior: "instant", block: "center" }),
+    );
+    const label = art.locator("strong");
+    const first = await label.innerText();
+    await art.getByLabel("Pause animations").click();
+    for (let i = 0; i < count; i++) {
+      const canvas = art.locator("canvas");
+      await page.waitForTimeout(550);
+      const before = await canvas.evaluate((e) => e.toDataURL());
+      await art.locator(".art-input").press("Enter");
+      await expect
+        .poll(() =>
+          canvas.evaluate((e) => e.toDataURL()).then((s) => s !== before),
+        )
+        .toBe(true);
+      await art.screenshot({
+        path: test.info().outputPath(selector.slice(1) + i + ".png"),
+      });
+      await art.getByLabel("Next scene").click();
+    }
+    await expect(label).toHaveText(first);
+    await art.getByLabel("Play animations").click();
+    await expect(label).not.toHaveText(first, { timeout: 12000 });
+    await art.getByLabel("Previous scene").click();
+  }
+});
