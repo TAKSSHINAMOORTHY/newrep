@@ -316,7 +316,7 @@ function App() {
             T<span>.</span>
           </span>
           <span>
-            TAKSSHINAMOORTHY <small>PORTFOLIO / 2026</small>
+            Taksshinamoorthy V T <small>PORTFOLIO / 2026</small>
           </span>
         </a>
         <nav className="desktop-nav">
@@ -405,27 +405,30 @@ function App() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
             >
-              HELLO, I'M TAKSSHINAMOORTHY V T
+              HELLO, I’M
             </motion.p>
             <motion.h1
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.7 }}
             >
-              Engineering
-              <br />
-              <span className="gradient-text">digital experiences</span>
-              <br />
-              with purpose<span className="period">.</span>
+              Taksshinamoorthy V T
             </motion.h1>
+            <motion.p
+              className="hero-role gradient-text"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.38 }}
+            >
+              Full Stack Developer
+            </motion.p>
             <motion.p
               className="hero-description"
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.45 }}
             >
-              I’m a full-stack developer building web products, AI applications
-              and computer vision systems.
+              I build web products, AI applications and computer vision systems.
             </motion.p>
             <motion.div
               className="hero-ctas"
@@ -824,7 +827,7 @@ function App() {
                 T<span>.</span>
               </span>
               <span>
-                TAKSSHINAMOORTHY <small>BUILT WITH INTENTION</small>
+                Taksshinamoorthy V T <small>BUILT WITH INTENTION</small>
               </span>
             </a>
             <span>© 2026 TAKSSHINAMOORTHY V T</span>
