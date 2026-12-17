@@ -100,7 +100,7 @@ button {
   display: flex;
   align-items: center;
   gap: 11px;
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.13em;
 }
@@ -109,7 +109,7 @@ button {
   margin-top: 4px;
   color: var(--muted);
   font:
-    9px "DM Mono",
+    0.75rem "DM Mono",
     monospace;
   letter-spacing: 0.12em;
 }
@@ -131,7 +131,7 @@ button {
   background: none;
   border: 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 0.9375rem;
   cursor: pointer;
   transition: color 0.2s;
 }
@@ -154,7 +154,7 @@ button {
   border: 1px solid var(--line);
   border-radius: 5px;
   background: transparent;
-  font-size: 10px;
+  font-size: 0.9375rem;
   cursor: pointer;
 }
 .theme-button {
@@ -218,7 +218,7 @@ button {
   display: flex;
   align-items: center;
   gap: 9px;
-  font-size: 9px;
+  font-size: 0.8125rem;
   color: var(--muted);
   margin-bottom: 46px;
 }
@@ -236,7 +236,7 @@ button {
   background: var(--line);
 }
 .hero-kicker {
-  font-size: 10px;
+  font-size: 0.8125rem;
   color: var(--accent2);
   margin: 0 0 18px;
 }
@@ -256,7 +256,7 @@ button {
 .hero-description {
   max-width: 510px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.9;
   margin: 27px 0 29px;
 }
@@ -276,7 +276,7 @@ button {
   align-items: center;
   justify-content: center;
   gap: 17px;
-  font-size: 11px;
+  font-size: 0.9375rem;
   font-weight: 800;
   cursor: pointer;
   transition:
@@ -291,7 +291,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 11px;
+  font-size: 0.9375rem;
   color: var(--muted);
 }
 .text-link:hover {
@@ -303,7 +303,7 @@ button {
   gap: 14px;
   margin-top: 70px;
   color: var(--muted);
-  font-size: 8px;
+  font-size: 0.75rem;
 }
 .hero-meta span:first-child {
   display: flex;
@@ -343,7 +343,7 @@ button {
   position: absolute;
   z-index: 2;
   color: var(--muted);
-  font-size: 8px;
+  font-size: 0.8125rem;
 }
 .label-top {
   top: 16%;
@@ -363,7 +363,7 @@ button {
 }
 .label-bottom span {
   color: var(--accent);
-  font-size: 16px;
+  font-size: 1rem;
   margin-left: 7px;
 }
 .floating-chip {
@@ -377,7 +377,7 @@ button {
   border-radius: 6px;
   background: color-mix(in srgb, var(--surface) 80%, transparent);
   backdrop-filter: blur(10px);
-  font-size: 10px;
+  font-size: 0.75rem;
   box-shadow: 0 15px 40px #0002;
 }
 .floating-chip svg {
@@ -395,7 +395,7 @@ button {
   position: absolute;
   bottom: 2%;
   right: 2%;
-  font-size: 10px;
+  font-size: 0.8125rem;
 }
 .hero-index span {
   color: var(--muted);
@@ -411,7 +411,7 @@ button {
   background: none;
   color: var(--muted);
   font:
-    9px "DM Mono",
+    0.75rem "DM Mono",
     monospace;
   letter-spacing: 0.13em;
   cursor: pointer;
@@ -431,13 +431,13 @@ button {
   border-top: 1px solid var(--line);
 }
 .section-number {
-  font-size: 9px;
+  font-size: 0.8125rem;
   color: var(--accent);
   margin-bottom: 62px;
 }
 .section-title .eyebrow,
 .eyebrow {
-  font-size: 9px;
+  font-size: 0.8125rem;
   color: var(--accent2);
   display: block;
   margin-bottom: 17px;
@@ -455,7 +455,7 @@ button {
 .section-title > p {
   max-width: 490px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 0.8125rem;
   line-height: 1.85;
   margin: 18px 0 0;
 }
@@ -468,7 +468,7 @@ button {
   padding-top: 10px;
 }
 .about-content p {
-  font-size: 13px;
+  font-size: 0.8125rem;
   line-height: 1.95;
   color: var(--muted);
   margin: 0 0 18px;
@@ -498,7 +498,7 @@ button {
   letter-spacing: -0.06em;
 }
 .about-stats span {
-  font-size: 9px;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 .social-row {
@@ -510,7 +510,7 @@ button {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 10px;
+  font-size: 1rem;
   color: var(--muted);
 }
 .social-row a:hover {
@@ -569,14 +569,14 @@ button {
   margin: 0 0 6px;
 }
 .company {
-  font-size: 11px !important;
+  font-size: 1rem !important;
   color: var(--text) !important;
 }
 .company span {
   color: var(--muted);
 }
 .timeline-card > p {
-  font-size: 12px;
+  font-size: 0.8125rem;
   line-height: 1.85;
   color: var(--muted);
   margin: 18px 0 0;
@@ -584,7 +584,7 @@ button {
 }
 .timeline-count {
   font:
-    11px "DM Mono",
+    0.8125rem "DM Mono",
     monospace;
   color: var(--muted);
 }
@@ -684,7 +684,7 @@ button {
 .art-year {
   position: absolute;
   top: 17px;
-  font-size: 8px;
+  font-size: 0.75rem;
   color: #ffffff9c;
 }
 .art-index {
@@ -711,7 +711,7 @@ button {
 }
 .project-type {
   font:
-    9px "DM Mono",
+    0.8125rem "DM Mono",
     monospace;
   color: var(--accent2);
   letter-spacing: 0.08em;
@@ -722,7 +722,7 @@ button {
   margin: 11px 0;
 }
 .project-info > p {
-  font-size: 11px;
+  font-size: 0.8125rem;
   line-height: 1.8;
   color: var(--muted);
   min-height: 60px;
@@ -740,7 +740,7 @@ button {
   border-radius: 3px;
   color: var(--muted);
   font:
-    9px "DM Mono",
+    0.875rem "DM Mono",
     monospace;
 }
 .project-details {
@@ -751,7 +751,7 @@ button {
   background: none;
   padding: 19px 0 0;
   color: var(--text);
-  font-size: 10px;
+  font-size: 0.9375rem;
   cursor: pointer;
 }
 .project-details:hover {
@@ -767,7 +767,7 @@ button {
 .skills-heading > p {
   max-width: 370px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 0.8125rem;
   line-height: 1.9;
   margin: 0 0 5px;
 }
@@ -796,7 +796,7 @@ button {
   margin-bottom: 23px;
 }
 .skill-card h3 {
-  font-size: 14px;
+  font-size: 0.875rem;
   margin: 0 0 17px;
   letter-spacing: -0.03em;
 }
@@ -806,7 +806,7 @@ button {
   gap: 6px;
 }
 .skill-tags span {
-  font-size: 8px;
+  font-size: 0.875rem;
   padding: 5px 7px;
 }
 .skill-card-index {
@@ -815,7 +815,7 @@ button {
   right: 20px;
   color: var(--muted);
   font:
-    9px "DM Mono",
+    0.75rem "DM Mono",
     monospace;
 }
 .awards-section .section-title {
@@ -848,11 +848,11 @@ button {
   color: var(--accent);
 }
 .award-row h3 {
-  font-size: 12px;
+  font-size: 1.125rem;
   margin: 0 0 7px;
 }
 .award-row p {
-  font-size: 10px;
+  font-size: 0.8125rem;
   color: var(--muted);
   margin: 0;
 }
@@ -861,7 +861,7 @@ button {
 }
 .award-year {
   font:
-    8px "DM Mono",
+    0.75rem "DM Mono",
     monospace;
   color: var(--muted);
 }
@@ -894,7 +894,7 @@ button {
   margin: 0 0 9px;
 }
 .education-card > p {
-  font-size: 11px;
+  font-size: 0.8125rem;
   line-height: 1.8;
   color: var(--muted);
   margin: 0;
@@ -907,7 +907,7 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 10px;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 .education-bottom strong {
@@ -953,7 +953,7 @@ button {
 .contact-copy > p {
   max-width: 400px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 0.8125rem;
   line-height: 1.85;
 }
 .contact-details {
@@ -967,7 +967,7 @@ button {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 11px;
+  font-size: 1rem;
   color: var(--muted);
 }
 .contact-details svg {
@@ -987,7 +987,7 @@ button {
   align-items: center;
   justify-content: space-between;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 0.8125rem;
   padding-bottom: 15px;
   border-bottom: 1px solid var(--line);
 }
@@ -999,7 +999,7 @@ button {
   display: flex;
   flex-direction: column;
   gap: 9px;
-  font-size: 10px;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 .contact-form input,
@@ -1010,7 +1010,7 @@ button {
   border-radius: 4px;
   padding: 13px;
   color: var(--text);
-  font-size: 11px;
+  font-size: 0.8125rem;
   outline: none;
   resize: vertical;
 }
@@ -1031,7 +1031,7 @@ button {
   align-items: center;
   gap: 7px;
   color: #62c99a;
-  font-size: 10px;
+  font-size: 0.875rem;
   margin: 0;
 }
 .footer {
@@ -1044,7 +1044,7 @@ button {
 }
 .footer > span,
 .footer > button {
-  font-size: 8px;
+  font-size: 0.75rem;
   color: var(--muted);
 }
 .footer > button {
@@ -1098,7 +1098,7 @@ button {
   margin: 0 0 12px;
 }
 .project-modal > p {
-  font-size: 12px;
+  font-size: 0.8125rem;
   line-height: 1.9;
   color: var(--muted);
   margin-bottom: 22px;
@@ -1118,7 +1118,7 @@ button {
     gap: 15px;
   }
   .desktop-nav button {
-    font-size: 10px;
+    font-size: 0.9375rem;
   }
   .hero {
     padding-left: 6vw;
@@ -1164,7 +1164,7 @@ button {
   }
   .resume-button {
     height: 34px;
-    font-size: 9px;
+    font-size: 0.9375rem;
   }
   .mobile-nav {
     display: flex;
@@ -1183,7 +1183,7 @@ button {
     justify-content: space-between;
     padding: 13px 0;
     border-bottom: 1px solid var(--line);
-    font-size: 12px;
+    font-size: 0.9375rem;
   }
   .hero {
     min-height: auto;
@@ -1201,13 +1201,13 @@ button {
     font-size: clamp(48px, 11vw, 75px);
   }
   .hero-description {
-    font-size: 12px;
+    font-size: 0.8125rem;
     max-width: 470px;
   }
   .hero-meta {
     margin-top: 45px;
     gap: 9px;
-    font-size: 7px;
+    font-size: 0.75rem;
     flex-wrap: wrap;
   }
   .hero-visual {
@@ -1224,7 +1224,7 @@ button {
     height: 270px;
   }
   .floating-chip {
-    font-size: 9px;
+    font-size: 0.75rem;
     padding: 9px 11px;
   }
   .chip-one {
@@ -1274,7 +1274,7 @@ button {
     font-size: 26px;
   }
   .about-stats span {
-    font-size: 8px;
+    font-size: 0.875rem;
   }
   .timeline {
     margin-left: 0;
@@ -1295,10 +1295,10 @@ button {
     padding: 21px 18px;
   }
   .timeline-card h3 {
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
   .timeline-card > p {
-    font-size: 11px;
+    font-size: 0.8125rem;
   }
   .projects-grid {
     grid-template-columns: 1fr;
@@ -1327,10 +1327,10 @@ button {
     min-height: 210px;
   }
   .skill-card h3 {
-    font-size: 12px;
+    font-size: 0.8125rem;
   }
   .skill-tags span {
-    font-size: 7px;
+    font-size: 0.875rem;
   }
   .awards-layout {
     grid-template-columns: 1fr;
@@ -1345,10 +1345,10 @@ button {
     display: none;
   }
   .award-row h3 {
-    font-size: 11px;
+    font-size: 1.125rem;
   }
   .award-row p {
-    font-size: 9px;
+    font-size: 0.8125rem;
   }
   .education-card {
     min-height: 260px;
@@ -1374,7 +1374,7 @@ button {
     width: 100%;
   }
   .footer > span {
-    font-size: 7px;
+    font-size: 0.75rem;
   }
   .project-modal {
     padding: 28px 23px;
@@ -1395,7 +1395,7 @@ button {
   }
   .primary-button {
     padding: 0 14px;
-    font-size: 10px;
+    font-size: 0.9375rem;
   }
   .about-stats {
     gap: 8px;
@@ -1764,7 +1764,7 @@ button {
   position: absolute;
   z-index: 4;
   font:
-    9px "DM Mono",
+    0.75rem "DM Mono",
     monospace;
   letter-spacing: 0.15em;
   color: var(--muted);
@@ -1779,7 +1779,7 @@ button {
 }
 .caption-bottom span {
   color: var(--accent);
-  font-size: 15px;
+  font-size: 0.75rem;
   margin-left: 7px;
 }
 .caption-pulse {
@@ -1890,18 +1890,18 @@ button {
     height: 63%;
   }
   .globe-skill {
-    font-size: 7px;
+    font-size: 0.8125rem;
     padding: 4px 6px;
   }
   .caption-top {
     top: 6%;
     right: 7%;
-    font-size: 7px;
+    font-size: 0.75rem;
   }
   .caption-bottom {
     bottom: 5%;
     left: 8%;
-    font-size: 7px;
+    font-size: 0.75rem;
   }
   .visual-glow {
     width: 290px;
@@ -1915,11 +1915,11 @@ button {
     margin-right: -12px;
   }
   .globe-skill {
-    font-size: 6px;
+    font-size: 0.8125rem;
     padding: 3px 5px;
   }
   .floating-chip {
-    font-size: 8px;
+    font-size: 0.75rem;
     padding: 7px 9px;
   }
   .chip-one {
@@ -2161,17 +2161,17 @@ button {
     height: 21px;
   }
   .globe-logo-tile small {
-    font-size: 6px;
+    font-size: 0.8125rem;
   }
   .caption-top {
     top: 5%;
     right: 7%;
-    font-size: 7px;
+    font-size: 0.75rem;
   }
   .caption-bottom {
     bottom: 5%;
     left: 8%;
-    font-size: 7px;
+    font-size: 0.75rem;
   }
 }
 @media (max-width: 420px) {
@@ -2194,7 +2194,7 @@ button {
     height: 19px;
   }
   .globe-logo-tile small {
-    font-size: 5.5px;
+    font-size: 0.8125rem;
   }
   .project-art {
     height: 170px;
@@ -2241,14 +2241,14 @@ button {
 .eyebrow,
 .section-number,
 .globe-caption {
-  font-size: 11px;
+  font-size: 0.75rem;
 }
 .desktop-nav button,
 .primary-button,
 .text-link,
 .resume-button,
 .project-details {
-  font-size: 14px;
+  font-size: 0.9375rem;
 }
 .hero-visual {
   height: min(44vw, 700px);
@@ -2268,7 +2268,7 @@ button {
 }
 .floating-chip {
   pointer-events: none;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .static-globe {
   display: grid;
@@ -2295,7 +2295,7 @@ button {
 .award-row p,
 .contact-form input,
 .contact-form textarea {
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.7;
 }
 .project-info h3,
@@ -2307,7 +2307,7 @@ button {
 .skill-tags span,
 .project-type,
 .contact-form label {
-  font-size: 13px;
+  font-size: 0.875rem;
 }
 .project-card .project-art {
   height: clamp(245px, 22vw, 345px);
@@ -2343,7 +2343,7 @@ button {
   border-radius: 20px;
   background: #080912d9;
   padding: 0 12px;
-  font-size: 12px;
+  font-size: 0.875rem;
   z-index: 2;
 }
 .project-open:hover {
@@ -2402,13 +2402,13 @@ button {
 }
 @media (max-width: 1060px) {
   .desktop-nav button {
-    font-size: 12px;
+    font-size: 0.9375rem;
   }
   .header {
     padding-inline: 3vw;
   }
   .hero-meta {
-    font-size: 9px;
+    font-size: 0.75rem;
   }
   .hero h1 {
     font-size: 5.2vw;
@@ -2435,16 +2435,16 @@ button {
   .availability,
   .hero-kicker,
   .globe-caption {
-    font-size: 9px;
+    font-size: 0.75rem;
   }
   .hero-meta {
     margin-top: 24px;
   }
   .hero-description {
-    font-size: 16px;
+    font-size: 1rem;
   }
   .floating-chip {
-    font-size: 10px;
+    font-size: 0.75rem;
   }
   .header {
     padding-inline: 4vw;
@@ -2453,7 +2453,7 @@ button {
     gap: 16px;
   }
   .hero-ctas > * {
-    font-size: 13px;
+    font-size: 0.9375rem;
   }
 }
 .project-info > p {
@@ -2497,7 +2497,7 @@ button {
     justify-content: space-between;
     padding: 13px 0;
     border-bottom: 1px solid var(--line);
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
   .header {
     height: 68px;
@@ -2512,10 +2512,10 @@ button {
   }
   .resume-button {
     padding: 9px 12px;
-    font-size: 12px;
+    font-size: 0.9375rem;
   }
   .hero-meta {
-    font-size: 8px;
+    font-size: 0.75rem;
     gap: 6px;
   }
 }
@@ -2687,5 +2687,118 @@ button {
   .workspace *,
   .wave * {
     animation: none !important;
+  }
+}
+.section-title p,
+.about-content > p:not(.lead),
+.timeline-card > p,
+.project-info > p,
+.project-modal > p,
+.skills-heading > p,
+.contact-copy > p,
+.education-card p,
+.award-row p,
+.hero-description {
+  font-size: clamp(1.0625rem, 1.25vw, 1.25rem);
+  line-height: 1.68;
+}
+.about-content .lead {
+  font-size: clamp(1.25rem, 1.5vw, 1.55rem);
+}
+.section-title .eyebrow,
+.section-number,
+.availability,
+.hero-kicker,
+.project-type,
+.form-heading {
+  font-size: 0.875rem;
+  letter-spacing: 0.075em;
+}
+.about-stats span {
+  display: block;
+  line-height: 1.45;
+}
+.hero-meta,
+.social-row,
+.hero-ctas {
+  flex-wrap: wrap;
+  row-gap: 12px;
+}
+.contact-details a {
+  overflow-wrap: anywhere;
+}
+.contact-layout > *,
+.contact-form input,
+.contact-form textarea,
+.timeline-card,
+.timeline-top > div {
+  min-width: 0;
+}
+.project-card:is(:hover, :focus-within) .project-info > p {
+  max-height: 24rem;
+}
+@media (max-width: 1140px) {
+  .desktop-nav {
+    gap: 10px;
+  }
+  .desktop-nav button {
+    font-size: 0.875rem;
+    padding-inline: 3px;
+  }
+  .header {
+    padding-inline: 2vw;
+  }
+}
+@media (max-width: 760px) {
+  .hero-meta {
+    letter-spacing: 0.035em;
+  }
+  .hero-kicker,
+  .availability,
+  .form-heading {
+    font-size: 0.8125rem;
+  }
+  .about-stats {
+    gap: 12px;
+  }
+  .about-stats span {
+    font-size: 0.8125rem;
+  }
+  .social-row {
+    gap: 16px;
+  }
+  .contact-details a {
+    gap: 6px;
+    font-size: 0.9375rem;
+  }
+  .hero-ctas {
+    gap: 14px;
+  }
+  .hero-ctas .primary-button {
+    padding-inline: 16px;
+  }
+}
+.eyebrow {
+  font-size: 0.875rem;
+}
+@media (max-width: 1100px) {
+  .hero-meta .meta-divider {
+    display: none;
+  }
+  .hero-meta {
+    column-gap: 16px;
+    row-gap: 8px;
+  }
+  .hero-meta span:first-child {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 360px) {
+  .hero-ctas {
+    gap: 10px;
+  }
+  .hero-ctas .primary-button {
+    padding-inline: 12px;
+    gap: 8px;
   }
 }
